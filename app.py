@@ -47,9 +47,10 @@ def load_resources():
         confusion_matrix_data = cm_data['confusion_matrix']
         print(f"混淆矩阵已加载: {CM_PATH}")
         
-        total = np.sum(confusion_matrix_data)
-        correct = np.sum(np.diag(confusion_matrix_data))
-        test_accuracy = correct / total if total > 0 else 0
+        total = int(np.sum(confusion_matrix_data))
+        correct = int(np.sum(np.diag(confusion_matrix_data)))
+        test_accuracy = correct / total if total > 0 else 0.0
+        print(f"从混淆矩阵计算的准确率: {test_accuracy*100:.2f}%")
     else:
         print(f"警告: 混淆矩阵文件不存在: {CM_PATH}")
 

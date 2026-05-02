@@ -138,8 +138,7 @@ def main():
     
     print("\n[步骤 4] 训练模型...")
     history, model = train_model(
-        model, x_train, y_train, x_test, y_test,
-        batch_size=64, epochs=10
+        model, x_train, y_train, x_test, y_test
     )
     
     print("\n[步骤 5] 保存训练历史...")
